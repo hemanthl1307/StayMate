@@ -1,3 +1,7 @@
+if(process.env.NODE_ENV !="production"){
+require('dotenv').config()
+}
+// console.log(`${process.env.SECRET}`);
 const express=require("express");
 const app=express();
 const port=8080;
@@ -15,6 +19,10 @@ const passport=require("passport");
 const LocalStrategy=require("passport-local");
 const User=require("./models/user.js");
 const UserRouter=require("./routes/user.js");
+const cloudinary = require("./config/cloudConfig");
+// console.log("Cloud name:", cloudinary.config().cloud_name);
+// console.log("API key exists:", !!cloudinary.config().api_key);
+// console.log("API secret exists:", !!cloudinary.config().api_secret);
 //-----------------Database connection-----------------
 main()
 .then(()=>{
@@ -77,7 +85,7 @@ app.listen(port,()=>{
 });
 //--------------------- basic route ------------------------
 app.get("/",(req,res)=>{
-    res.send("Hello i am hemanth");
+    res.redirect("/listings");
 });
 
 app.use("/listings",listingRouter);

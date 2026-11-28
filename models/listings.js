@@ -9,10 +9,13 @@ const listingSchema=new Schema({
     description:{
         type:String
     },
-    image:{
-        type:String,
-        default:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMua49c7AM02O5HxcpnE1XnRmcob1tkBAM_VON551hqbwBx7NgpfovH0&s=10",
-        set:(v)=> v==="" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMua49c7AM02O5HxcpnE1XnRmcob1tkBAM_VON551hqbwBx7NgpfovH0&s=10":v,
+    image: {
+    type: String,
+    default: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMua49c7AM02O5HxcpnE1XnRmcob1tkBAM_VON551hqbwBx7NgpfovH0&s=10",
+    set: (v) => v === "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMua49c7AM02O5HxcpnE1XnRmcob1tkBAM_VON551hqbwBx7NgpfovH0&s=10" : v,
+    },
+    imagePublicId: {
+    type: String,
     },
     price:{
         type:Number,

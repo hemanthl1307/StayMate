@@ -4,7 +4,7 @@
         <br>
     <h2 style="color:#7c3aed; font-weight:800;">Create New Listing</h2>
     <br>
-    <form method="POST" action="/listings" data-bs-validate novalidate>
+    <form method="POST" action="/listings" data-bs-validate novalidate enctype="multipart/form-data">
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
             <input type="text" name="listing[title]" placeholder="Enter title" class="form-control" required aria-describedby="titleFeedback" required/>
@@ -24,7 +24,7 @@
             <option value="" selected disabled>Select category</option>    
             <option value="PG" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis">PG</option>
             <option value="Rooms">Rooms</option>
-            <option value="Hostels" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis"   >Hostels</option>
+            <option value="Hotels" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis"   >Hotels</option>
             </select>
             <div id="descFeedback" class="invalid-feedback">select category</div>
         </div>
@@ -44,8 +44,8 @@
         </div>
         
         <div class="mb-3">
-             <label for="image" class="form-label">Image Link</label>
-            <input name="listing[image]" type="text" placeholder="Enter image URL/Link" class="form-control">
+             <label for="image" class="form-label">Upload Image</label>
+            <input name="listing[image]" type="file" accept="image/*" class="form-control" required>
         </div>
 
         <div class="mb-3">

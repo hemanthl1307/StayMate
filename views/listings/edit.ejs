@@ -4,7 +4,7 @@
             <br>
     <h3 style="color:#7c3aed; font-weight:800;">Edit Listing</h3>
     <br>
-    <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" data-bs-validate novalidate>
+    <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" enctype="multipart/form-data" data-bs-validate novalidate>
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
             <input type="text" name="listing[title]" value="<%=listing.title%>" class="form-control" required aria-describedby="titleFeedback" required/>
@@ -24,7 +24,7 @@
             <option value="" selected disabled><%=listing.category%></option>    
             <option value="PG" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis">PG</option>
             <option value="Rooms">Rooms</option>
-            <option value="Hostels" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis"   >Hostels</option>
+            <option value="Hotels" class="form-select bg-primary-subtle border-primary-subtle text-primary-emphasis"  >Hotels</option>
             </select>
             <div id="descFeedback" class="invalid-feedback">select category</div>
         </div>
@@ -42,11 +42,14 @@
         </div>
         </div>
 
-         <div class="mb-3">
-        <label for="image" class="form-label">Image Link</label>    
-        <input name="listing[image]" type="text" value="<%=listing.image%>" class="form-control" required aria-describedby="imgFeedback"  required>
-        <div id="imgFeedback" class="invalid-feedback">Please Add image link</div>
-        </div>
+    <div class="mb-3">
+    <div class="mb-3">Existing Image<br><br>
+    <img src="<%= listing.image %>" class="img-fluid" style="width: 200px; height: 150px; object-fit: cover;" alt="Listing Image">
+    </div>
+    <label for="image" class="form-label">Upload New Image</label>
+    <input name="listing[image]" type="file" accept="image/*" class="form-control">
+    <div class="form-text">Leave empty if you don't want to change the existing image.</div>
+    </div>
         
         <div class="mb-3">
         <label for="price" class="form-label">Price</label>        
