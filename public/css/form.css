@@ -1,0 +1,312 @@
+.col-8:has(form[data-bs-validate]) h2,
+.col-8:has(form[data-bs-validate]) h3{
+    color:#4f46e5 !important;
+    font-weight:800;
+}
+
+form[data-bs-validate]{
+    background:#ffffff;
+    padding:25px;
+    border:1px solid #e0e7ff;
+    border-radius:12px;
+    box-shadow:0 2px 12px rgba(79,70,229,0.08);
+}
+
+form[data-bs-validate] .form-label{
+    font-weight:600;
+    color:#1e1b4b;
+}
+
+form[data-bs-validate] .form-control,
+form[data-bs-validate] .form-select{
+    padding:10px 12px;
+    border:1px solid #c7d2fe;
+    border-radius:8px;
+    font-size:15px;
+}
+
+form[data-bs-validate] .form-control:focus,
+form[data-bs-validate] .form-select:focus{
+    border-color:#4f46e5;
+    box-shadow:0 0 0 3px rgba(79,70,229,0.15);
+}
+
+form[data-bs-validate] textarea.form-control{
+    min-height:110px;
+    resize:vertical;
+}
+
+form[data-bs-validate] .form-text{
+    color:#6b7280;
+    font-size:13px;
+}
+
+form[data-bs-validate] .allbtn{
+    background:#4f46e5;
+    color:#ffffff;
+    border:none;
+    padding:11px 30px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:600;
+}
+
+form[data-bs-validate] .allbtn:hover{
+    background:#4338ca;
+    color:#ffffff;
+}
+
+@media(max-width:991px){
+    .col-8:has(form[data-bs-validate]){
+        width:90%;
+        margin-left:5%;
+    }
+}
+
+@media(max-width:576px){
+    .col-8:has(form[data-bs-validate]){
+        width:100%;
+        margin-left:0;
+        padding:0 12px;
+    }
+    form[data-bs-validate]{
+        padding:18px;
+    }
+    form[data-bs-validate] .allbtn{
+        width:100%;
+    }
+}
+
+.row:has(form[action="/login"]),
+.row:has(form[action="/signup"]){
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:75vh;
+    margin:0;
+    padding:30px 15px;
+}
+
+.col-8:has(form[action="/login"]),
+.col-8:has(form[action="/signup"]){
+    position:relative;
+    display:flex;
+    width:100%;
+    max-width:780px;
+    margin:0 auto;
+    padding:0;
+    background:#ffffff;
+    border:1px solid #ede9fe;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 35px rgba(124,58,237,0.15);
+}
+
+.col-8:has(form[action="/login"])::before,
+.col-8:has(form[action="/signup"])::before{
+    flex:0 0 40%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    padding:30px 20px;
+    background:#7c3aed;
+    color:#ffffff;
+    font-size:28px;
+    font-weight:800;
+    text-align:center;
+}
+
+.col-8:has(form[action="/login"])::before{
+    content:"Welcome back";
+}
+
+.col-8:has(form[action="/signup"])::before{
+    content:"Join us today";
+}
+
+.col-8:has(form[action="/login"])::after,
+.col-8:has(form[action="/signup"])::after{
+    position:absolute;
+    left:0;
+    top:calc(50% + 28px);
+    width:40%;
+    box-sizing:border-box;
+    padding:0 25px;
+    color:#ede9fe;
+    font-size:14px;
+    line-height:1.6;
+    text-align:center;
+}
+
+.col-8:has(form[action="/login"])::after{
+    content:"Login to continue to your account.";
+}
+
+.col-8:has(form[action="/signup"])::after{
+    content:"Create an account and start listing in a minute.";
+}
+
+form[action="/login"],
+form[action="/signup"]{
+    flex:1;
+    box-sizing:border-box;
+    padding:45px 35px;
+}
+
+form[action="/login"]::before,
+form[action="/signup"]::before{
+    display:block;
+    margin-bottom:22px;
+    color:#1f1b2e;
+    font-size:26px;
+    font-weight:800;
+}
+
+form[action="/login"]::before{
+    content:"Login";
+}
+
+form[action="/signup"]::before{
+    content:"Create account";
+}
+
+form[action="/login"] .form-label,
+form[action="/signup"] .form-label{
+    margin-bottom:6px;
+    color:#374151;
+    font-size:14px;
+    font-weight:600;
+}
+
+form[action="/login"] .form-control,
+form[action="/signup"] .form-control{
+    padding:12px 14px;
+    background:#f5f3ff;
+    border:1px solid transparent;
+    border-radius:10px;
+    font-size:15px;
+    transition:all 0.25s;
+}
+
+form[action="/login"] .form-control::placeholder,
+form[action="/signup"] .form-control::placeholder{
+    color:#8b8aa3;
+}
+
+form[action="/login"] .form-control:focus,
+form[action="/signup"] .form-control:focus{
+    background:#ffffff;
+    border-color:#7c3aed;
+    box-shadow:0 0 0 3px rgba(124,58,237,0.15);
+}
+
+form[action="/login"] .form-control:-webkit-autofill,
+form[action="/signup"] .form-control:-webkit-autofill{
+    -webkit-box-shadow:0 0 0 1000px #f5f3ff inset !important;
+    -webkit-text-fill-color:#1f1b2e !important;
+    caret-color:#1f1b2e;
+}
+
+form[action="/login"] br,
+form[action="/signup"] br{
+    display:none;
+}
+
+form[action="/login"] .allbtn,
+form[action="/signup"] .allbtn{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    margin-top:8px;
+    padding:12px;
+    background:#7c3aed;
+    color:#ffffff;
+    border:none;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:0.5px;
+    box-shadow:0 4px 14px rgba(124,58,237,0.3);
+    transition:transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+form[action="/login"] .allbtn::before,
+form[action="/signup"] .allbtn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:50%;
+    height:100%;
+    background:rgba(255,255,255,0.35);
+    transform:skewX(-25deg);
+    transition:left 0.6s;
+}
+
+form[action="/login"] .allbtn:hover,
+form[action="/signup"] .allbtn:hover{
+    background:#6d28d9;
+    color:#ffffff;
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(124,58,237,0.5);
+}
+
+form[action="/login"] .allbtn:hover::before,
+form[action="/signup"] .allbtn:hover::before{
+    left:130%;
+}
+
+form[action="/login"] .allbtn:active,
+form[action="/signup"] .allbtn:active{
+    transform:translateY(0);
+    box-shadow:0 3px 10px rgba(124,58,237,0.4);
+}
+
+@media(max-width:768px){
+    .row:has(form[action="/login"]),
+    .row:has(form[action="/signup"]){
+        min-height:auto;
+        padding:25px 12px;
+    }
+
+    .col-8:has(form[action="/login"]),
+    .col-8:has(form[action="/signup"]){
+        flex-direction:column;
+        max-width:440px;
+    }
+
+    .col-8:has(form[action="/login"])::before,
+    .col-8:has(form[action="/signup"])::before{
+        flex:none;
+        padding:25px 20px;
+        font-size:24px;
+    }
+
+    .col-8:has(form[action="/login"])::after,
+    .col-8:has(form[action="/signup"])::after{
+        display:none;
+    }
+
+    form[action="/login"],
+    form[action="/signup"]{
+        padding:30px 22px;
+    }
+}
+
+@media(max-width:480px){
+    .row:has(form[action="/login"]),
+    .row:has(form[action="/signup"]){
+        padding:15px 8px;
+    }
+
+    form[action="/login"],
+    form[action="/signup"]{
+        padding:25px 18px;
+    }
+
+    form[action="/login"]::before,
+    form[action="/signup"]::before{
+        font-size:22px;
+    }
+}
