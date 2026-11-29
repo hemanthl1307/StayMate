@@ -14,7 +14,7 @@ const ExpressError=require("./utils/ExpressError.js");
 const listingRouter = require("./routes/listing.js");
 const ReviewRouter = require("./routes/reviews.js");
 const session=require("express-session");
-const MongoStore = require('connect-mongo');
+const MongoStore = require('connect-mongo').default;
 const flash=require("connect-flash");
 const passport=require("passport");
 const LocalStrategy=require("passport-local");
@@ -41,21 +41,21 @@ app.use(methodOverride("_method"));
 app.engine('ejs',ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
 
-const store=MongoStore.createKrupteinAdapter({
+const store=MongoStore.create({
     mongoUrl:dbURL,
     crypto:{
-        secret:"mynameishemanth"
+        secret:process.env.SECRET,
     },
     touchAfter: 24*3600,
 });
 
-store.on("error",()=>{
+store.on("error",(err)=>{
     console.log("ERROR in mongo session store",err);
 });
 
 const sessionOptions={
     store,
-    secret:"mynameishemanth",
+    secret:process.env.SECRET,
     resave:false,
     saveUninitialized:true,
     cookie:{
