@@ -294,6 +294,106 @@ main {
     row-gap:25px;
 }
 
+#map {
+    height: 400px;
+    width: 70%;
+    border-radius: 10px;
+}
+.hero-search{
+    width:100%;
+    text-align:center;
+    padding:40px 15px 30px;
+}
+
+.hero-title{
+    font-size:34px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:6px;
+}
+
+.hero-sub{
+    font-size:16px;
+    color:#666;
+    margin-bottom:22px;
+}
+
+.hero-form{
+    display:flex;
+    align-items:center;
+    width:85%;
+    max-width:800px;
+    margin:0 auto;
+    background:#fff;
+    border:2px solid #7c3aed;
+    border-radius:50px;
+    padding:6px;
+    box-shadow:0 6px 20px rgba(124,58,237,0.2);
+}
+
+.hero-form input{
+    flex:1;
+    min-width:0;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:12px 20px;
+    font-size:16px;
+}
+
+.hero-form button{
+    border:none;
+    background:#7c3aed;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    padding:12px 32px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:background 0.3s ease;
+}
+
+.hero-form button:hover{
+    background:#6d28d9;
+}
+
+@media(max-width:600px){
+    .hero-search{
+        padding:25px 12px 20px;
+    }
+    .hero-title{
+        font-size:24px;
+    }
+    .hero-sub{
+        font-size:14px;
+        margin-bottom:16px;
+    }
+    .hero-form{
+        width:100%;
+    }
+    .hero-form input{
+        padding:10px 14px;
+        font-size:14px;
+    }
+    .hero-form button{
+        padding:10px 20px;
+        font-size:14px;
+    }
+}
+@media(max-width:600px){
+    .search-wrap{
+        top:70px;
+        padding-right:12px;
+    }
+    .search-box.open{
+        width:230px;
+    }
+}
+@media (max-width: 768px) {
+    #map {
+        height: 300px;
+    }
+}
 @media (max-width:992px){
     .listing-link .card-img-top{
         height:230px !important;

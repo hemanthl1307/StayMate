@@ -27,3 +27,26 @@
     })
   }
 })()
+const searchBox = document.getElementById("searchBox");
+
+if (searchBox) {
+    const searchInput = searchBox.querySelector("input");
+    const searchBtn = searchBox.querySelector("button");
+
+    searchBtn.addEventListener("click", function (e) {
+        if (!searchBox.classList.contains("open")) {
+            e.preventDefault();
+            searchBox.classList.add("open");
+            searchInput.focus();
+        } else if (searchInput.value.trim() === "") {
+            e.preventDefault();
+            searchBox.classList.remove("open");
+        }
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!searchBox.contains(e.target) && searchInput.value.trim() === "") {
+            searchBox.classList.remove("open");
+        }
+    });
+}
