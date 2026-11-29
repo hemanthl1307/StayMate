@@ -6,7 +6,7 @@ const express=require("express");
 const app=express();
 const port=8080;
 const mongoose=require("mongoose");
-const MONGO_URL="mongodb://127.0.0.1:27017/StayMate";
+const dbURL=process.env.MONGO_URL;
 const path=require("path");
 const methodOverride=require("method-override");
 const ejsMate=require("ejs-mate");
@@ -14,6 +14,7 @@ const ExpressError=require("./utils/ExpressError.js");
 const listingRouter = require("./routes/listing.js");
 const ReviewRouter = require("./routes/reviews.js");
 const session=require("express-session");
+const MongoStore = require('connect-mongo');
 const flash=require("connect-flash");
 const passport=require("passport");
 const LocalStrategy=require("passport-local");
@@ -30,7 +31,7 @@ main()
 });
 
 async function main() {
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(dbURL);
 }
 //------------set and use part---------------------
 app.set("view engine","ejs");
@@ -39,8 +40,22 @@ app.use(express.urlencoded({extended:true}));
 app.use(methodOverride("_method"));
 app.engine('ejs',ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
+
+const store=MongoStore.createKrupteinAdapter({
+    mongoUrl:dbURL,
+    crypto:{
+        secret:"mynameishemanth"
+    },
+    touchAfter: 24*3600,
+});
+
+store.on("error",()=>{
+    console.log("ERROR in mongo session store",err);
+});
+
 const sessionOptions={
-    secret:"Hemanth@12345",
+    store,
+    secret:"mynameishemanth",
     resave:false,
     saveUninitialized:true,
     cookie:{
@@ -49,6 +64,7 @@ const sessionOptions={
         httpOnly:true,
     },
 };
+
 
 app.use(session(sessionOptions));
 app.use(flash());
