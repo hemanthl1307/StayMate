@@ -1,4 +1,10 @@
 <% layout("/layouts/boilerplate.ejs") %>
+<script>
+    const mapToken = "<%=process.env.MAP_TOKEN %>";
+</script>
+<script id="listing-data" type="application/json">
+    <%- JSON.stringify(listing) %>
+</script>
 <div class="show-wrap">
     <h2 class="show-heading"><%=listing.title%></h2>
 
@@ -57,6 +63,7 @@
     <hr>
     <% } %>
 
+    <% if(listing.reviews.length>0) { %>
     <h4 class="review-heading">Customer Reviews</h4>
     <div class="reviews-grid">
         <% for(review of listing.reviews) { %>
@@ -72,4 +79,13 @@
         </div>
         <% } %>
     </div>
+    <hr>
+    <% } %>
+
+    <div>
+        <h3>Where you'll be</h3>
+        <div id="map"></div>
+    </div>
 </div>
+<script src="/js/map.js"></script>
+

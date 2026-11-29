@@ -20,9 +20,6 @@ const LocalStrategy=require("passport-local");
 const User=require("./models/user.js");
 const UserRouter=require("./routes/user.js");
 const cloudinary = require("./config/cloudConfig");
-// console.log("Cloud name:", cloudinary.config().cloud_name);
-// console.log("API key exists:", !!cloudinary.config().api_key);
-// console.log("API secret exists:", !!cloudinary.config().api_secret);
 //-----------------Database connection-----------------
 main()
 .then(()=>{
@@ -100,12 +97,10 @@ app.use((req,res,next)=>{
 //custom error handling middleware
 app.use((err,req,res,next)=>{
     let { status = 500, message = "Something went wrong!" } = err;
-
     if (err.name === "ValidationError") {
         status = 400;
         message = "Invalid listing data!";
     }
-
     if (err.name === "CastError") {
         status = 400;
         message = "Invalid ID format!";

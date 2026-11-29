@@ -3,11 +3,27 @@ const mongoose = require("mongoose");
 const ExpressError=require("../utils/ExpressError.js");
 const uploadToCloudinary = require("../utils/uploadToCloudinary");
 const cloudinary = require("../config/cloudConfig");
+const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
+const mapToken=process.env.MAP_TOKEN;
+const geocodingClient= mbxGeocoding({ accessToken: mapToken });
 //-----------------Index route--------------------
-module.exports.index=async (req,res)=>{
-    const allListing=await Listing.find({});
-    // console.log(allListing);
-    res.render("../views/listings/index.ejs",{allListing});
+module.exports.index = async (req, res) => {
+    console.log(req.query);
+    const { category, location } = req.query;
+    let filter = {};
+    if (category) {
+        filter.category = category;
+    }
+    if (location && location.trim() !== "") {
+        const search = location.trim();
+        filter.$or = [
+            { location: { $regex: search, $options: "i" } },
+            { State: { $regex: search, $options: "i" } },
+            { title: { $regex: search, $options: "i" } }
+        ];
+    }
+    const allListing = await Listing.find(filter);
+    res.render("../views/listings/index.ejs", { allListing });
 };
 //------------------new route-------------------
 module.exports.rendernewform=(req,res)=>{
@@ -45,6 +61,16 @@ module.exports.showListing=async (req,res,next)=>{
 //     res.redirect("/listings");
 // };
 module.exports.createListing = async (req, res) => {
+    const { location, State } = req.body.listing;
+    let response = await geocodingClient.forwardGeocode({
+    query: `${location}, ${State}, India`,
+    limit: 1,
+    countries: ["in"],
+}).send();
+if (response.body.features.length === 0) {
+    throw new ExpressError(400, "Location not found!");
+}
+    //console.log(response.body.features[0].geometry);
     const listing = req.body.listing;
     const newListing = new Listing(listing);
     if (req.file) {
@@ -53,7 +79,9 @@ module.exports.createListing = async (req, res) => {
         newListing.imagePublicId = result.public_id;
     }
     newListing.owner = req.user._id;
-    await newListing.save();
+    newListing.geometry=response.body.features[0].geometry;
+    let savedlisting=await newListing.save();
+    console.log(savedlisting);
     req.flash("success", "New Listing Created!");
     res.redirect("/listings");
 };
